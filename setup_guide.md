@@ -35,7 +35,7 @@ Step-by-step instructions to set up and run the Kotlin Multiplatform Music Playe
 **Option A: IntelliJ IDEA** (Recommended)
 - Download from [JetBrains](https://www.jetbrains.com/idea/download/)
 - Community Edition (free) or Ultimate
-- During install, select Kotlin plugin
+- During installation, select the Kotlin plugin
 
 **Option B: Android Studio**
 - Download from [Android Developer](https://developer.android.com/studio)
@@ -65,7 +65,7 @@ Step-by-step instructions to set up and run the Kotlin Multiplatform Music Playe
 xcode-select --install
 ```
 
-- Click "Install" in popup
+- Click "Install" in the popup
 - Verify:
   ```bash
   xcode-select -p
@@ -83,17 +83,17 @@ sudo gem install cocoapods
   ```bash
   pod --version
   ```
-- Should show version like "1.14.x"
+- Should show a version like "1.14.x"
 
 ---
 
 ## Project Setup
 
-### Step 1: Create Project Structure
+### Step 1: Create a Project Structure
 
 **Option A: Using KMP Wizard (Recommended)**
 
-1. Open browser and go to [https://kmp.jetbrains.com/](https://kmp.jetbrains.com/)
+1. Open the browser and go to [https://kmp.jetbrains.com/](https://kmp.jetbrains.com/)
 2. Configure:
     - **Project name**: `MusicPlayer`
     - **Project ID**: `com.musicplayer`
@@ -116,8 +116,8 @@ sudo gem install cocoapods
 ### Step 2: Open in IDE
 
 1. Launch IntelliJ IDEA / Android Studio
-2. Click "Open" on welcome screen
-3. Navigate to MusicPlayer folder
+2. Click "Open" on the welcome screen
+3. Navigate to the MusicPlayer folder
 4. Click "OK"
 5. When prompted "Trust Gradle project?", click "Trust"
 6. Wait for Gradle sync (3-10 minutes first time)
@@ -125,7 +125,7 @@ sudo gem install cocoapods
 
 ---
 
-### Step 3: Configure Gradle
+### Step 3: Configure Gradle (only if needed)
 
 **Edit `gradle.properties`** (in project root):
 
@@ -146,7 +146,7 @@ Save the file.
 
 ### Step 4: Add Project Code
 
-Create the following directory structure and add code files:
+Cloning the repository will automatically create the project structure. But if for some reason you need to create the project from scratch, follow these steps. Create the following directory structure and add code files:
 
 ```
 MusicPlayer/
@@ -221,10 +221,11 @@ MusicPlayer/
 
 **Edit `androidMain/AndroidManifest.xml`**:
 
-Ensure it contains:
+Ensure it contains the following permissions:
 
 ```xml
-
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.WAKE_LOCK" />
 ```
 
 This is required for streaming audio from remote URLs.
@@ -235,24 +236,26 @@ This is required for streaming audio from remote URLs.
 
 1. Click "File" → "Sync Project with Gradle Files"
 2. Wait for sync to complete (2-3 minutes)
-3. Check "Build" panel at bottom for success message
+3. Check the "Build" panel at the bottom for a success message
 4. If errors appear, read carefully and fix package mismatches
 5. Click "Build" → "Rebuild Project"
-6. Wait for build to complete (3-5 minutes first time)
-7. Verify "BUILD SUCCESSFUL" in Build panel
+6. Wait for the build to complete (3-5 minutes first time)
+7. Verify "BUILD SUCCESSFUL" in a Build panel
 
 **If sync fails:**
 - File → Invalidate Caches → Invalidate and Restart
-- Delete `.gradle` and `.idea` folders, then reopen project
+- Delete `.gradle` and `.idea` folders, then reopen a project
 - Ensure JDK 11+ is configured: File → Project Structure → SDK
 
 ---
+
+## Running the App (IntelliJ + Simulator or Web Recommended.)
 
 ## Running on Android
 
 ### Option 1: Android Emulator
 
-**Step 1: Create Virtual Device**
+**Step 1: Create a Virtual Device**
 
 1. Tools → Device Manager
 2. Click "Create Device"
@@ -269,13 +272,13 @@ This is required for streaming audio from remote URLs.
 **Step 2: Start Emulator**
 
 1. In Device Manager, click ▶️ next to your device
-2. Wait for emulator to boot (1-2 minutes)
+2. Wait for the emulator to boot (1-2 minutes)
 3. Emulator window opens
 
 **Step 3: Run App**
 
-1. In IDE, select your emulator from device dropdown (top toolbar)
-2. Click ▶️ Run button or press Shift+F10
+1. In IDE, select your emulator from the device dropdown (top toolbar)
+2. Click the ▶ ️ Run button or press Shift+F10
 3. Wait for build and install (30-60 seconds)
 4. App launches automatically
 
@@ -295,21 +298,21 @@ This is required for streaming audio from remote URLs.
 **Step 2: Enable USB Debugging**
 
 1. Go back to main Settings
-2. Find "Developer Options" (usually in System section)
+2. Find "Developer Options" (usually in a System section)
 3. Enable "Developer Options" toggle
 4. Enable "USB Debugging"
 
 **Step 3: Connect and Run**
 
-1. Connect device to computer with USB cable
-2. On device, tap "Allow" when USB debugging prompt appears
-3. In IDE, device should appear in device dropdown
+1. Connect a device to a computer with a USB cable
+2. On a device, tap "Allow" when a USB debugging prompt appears
+3. In IDE, a device should appear in device dropdown
 4. Select your device
 5. Click ▶️ Run button
-6. App installs and launches on device
+6. App installs and launches on a device
 
-**If device not detected:**
-- Try different USB cable
+**If the device isn't detected:**
+- Try a different USB cable
 - Enable "File Transfer" mode on device
 - Install device drivers (Windows)
 - Verify with: `adb devices` in terminal
@@ -333,14 +336,14 @@ This is required for streaming audio from remote URLs.
 
 ### Step 1: Build Kotlin Framework
 
-Open Terminal and navigate to project:
+Open the Terminal and navigate to the project:
 
 ```bash
 cd /path/to/MusicPlayer
 ./gradlew :composeApp:linkDebugFrameworkIosArm64
 ```
 
-Wait for build to complete (2-4 minutes first time).
+Wait for the build to complete (2-4 minutes first time).
 
 **If this command fails:**
 - Ensure you're on Mac (iOS build requires macOS)
@@ -362,7 +365,7 @@ You should see: "Pod installation complete!"
 
 ---
 
-### Step 3: Open iOS Project
+### Step 3: Open an iOS Project
 
 **IMPORTANT: Open workspace, NOT project file**
 
@@ -378,7 +381,7 @@ Xcode launches with the project loaded.
 
 ### Step 4: Configure Signing
 
-1. In Xcode project navigator (left), click "iosApp" (blue icon)
+1. In the Xcode project navigator (left), click "iosApp" (blue icon)
 2. Select "iosApp" target under TARGETS
 3. Go to "Signing & Capabilities" tab
 4. Check "Automatically manage signing"
@@ -395,8 +398,8 @@ Xcode launches with the project loaded.
 
 **Select Simulator:**
 
-1. At top of Xcode, find device selector (next to "iosApp" scheme)
-2. Click to open device list
+1. At the top of Xcode, find the device selector (next to the "iosApp" scheme)
+2. Click to open a device list
 3. Select any iPhone simulator (e.g., "iPhone 15 Pro")
 
 **Run:**
@@ -406,28 +409,28 @@ Xcode launches with the project loaded.
 3. Simulator launches automatically
 4. App appears in simulator
 
-**Note**: Audio may not work reliably in simulator. Use physical device for audio testing.
+**Note**: Audio may not work reliably in a simulator. Use a physical device for audio testing.
 
 ---
 
-### Step 6: Run on Physical Device
+### Step 6: Run on a Physical Device
 
 **Connect iPhone/iPad:**
 
-1. Connect device to Mac with USB cable
+1. Connect a device to Mac with USB cable
 2. Unlock device
-3. If prompted on device: Tap "Trust This Computer"
+3. If prompted on a device: Tap "Trust This Computer"
 4. In Xcode device selector, your device name appears
 5. Select your device
 
 **Run:**
 
 1. Click ▶️ Play button
-2. **First time**: On device, you'll see "Untrusted Developer"
+2. **First time**: On a device, you'll see "Untrusted Developer"
     - Go to Settings → General → VPN & Device Management
     - Tap your developer profile
     - Tap "Trust [Your Name]"
-    - Return to home screen
+    - Return to the home screen
 3. In Xcode, click ▶️ again
 4. App launches on device
 
@@ -449,7 +452,7 @@ Then rebuild in Xcode.
 
 - Ensure Apple ID is added in Xcode → Preferences → Accounts
 - Change Bundle Identifier to unique value: `com.yourname.musicplayer`
-- Use personal team (free) for testing
+- Use a personal team (free) for testing
 
 **Build fails with "Command PhaseScriptExecution failed"**
 
@@ -459,7 +462,7 @@ pod deintegrate
 pod install
 ```
 
-Then clean build folder in Xcode (Product → Clean Build Folder).
+Then clean the build folder in Xcode (Product → Clean Build Folder).
 
 ---
 
@@ -494,7 +497,7 @@ Then clean build folder in Xcode (Product → Clean Build Folder).
 
 **Keep terminal open** for hot reload. Code changes trigger automatic recompilation.
 
-**Stop server**: Press Ctrl+C in terminal
+**Stop server**: Press Ctrl+C in the terminal
 
 ---
 
@@ -554,11 +557,11 @@ Copy entire contents of `productionExecutable/` folder to your web host:
 **Limited Support:**
 - ⚠️ Safari 17.4+ (requires WebAssembly GC flag)
 
-**Recommended**: Use Chrome or Edge for best experience.
+**Recommended**: Use Chrome or Edge for the best experience.
 
 **Enable Safari support:**
 1. Safari → Preferences → Advanced
-2. Check "Show Develop menu in menu bar"
+2. Check "Show Develop menu in the menu bar"
 3. Develop → Experimental Features
 4. Check "WebAssembly GC"
 5. Restart Safari
@@ -623,7 +626,7 @@ Or in IDE: File → Invalidate Caches → Invalidate and Restart
 
 **Cause**: iOS Simulator has limited audio support
 
-**Fix**: Use physical iOS device for audio testing
+**Fix**: Use a physical iOS device for audio testing
 
 ---
 
@@ -632,9 +635,9 @@ Or in IDE: File → Invalidate Caches → Invalidate and Restart
 **Cause**: Browser compatibility or CORS
 
 **Fix**:
-1. Use Chrome/Edge (best compatibility)
-2. Check browser console for errors (F12)
-3. Ensure browser supports WebAssembly GC
+1. Use Chrome/Edge (the best compatibility)
+2. Check the browser console for errors (F12)
+3. Ensure the browser supports WebAssembly GC
 4. Try incognito mode to rule out extensions
 
 ---
@@ -646,8 +649,8 @@ Or in IDE: File → Invalidate Caches → Invalidate and Restart
 **Fix**:
 1. Check Logcat: View → Tool Windows → Logcat
 2. Verify AndroidManifest.xml has INTERNET permission
-3. Check MainActivity path is correct
-4. Clean and rebuild project
+3. Check the MainActivity path is correct
+4. Clean and rebuild the project
 
 ---
 
@@ -656,7 +659,7 @@ Or in IDE: File → Invalidate Caches → Invalidate and Restart
 **Fix**:
 1. Xcode → Preferences → Accounts
 2. Add Apple ID if not present
-3. In project settings, change Bundle Identifier to unique value
+3. In project settings, change Bundle Identifier to a unique value
 4. Select your personal team for signing
 
 ---
@@ -666,7 +669,7 @@ Or in IDE: File → Invalidate Caches → Invalidate and Restart
 **Cause**: Large WebAssembly compilation
 
 **Fix**:
-1. First build always takes longest (3-5 minutes)
+1. The first build always takes longest (3-5 minutes)
 2. Subsequent builds faster (incremental)
 3. Ensure 8GB+ RAM available
 4. Close other applications
@@ -678,10 +681,10 @@ Or in IDE: File → Invalidate Caches → Invalidate and Restart
 **Cause**: Gradle and IDE using different Kotlin versions
 
 **Fix**:
-1. Check `gradle/libs.versions.toml` for Kotlin version
+1. Check `gradle/libs.versions.toml` for a Kotlin version
 2. File → Settings → Languages & Frameworks → Kotlin
-3. Ensure IDE Kotlin plugin matches project version
-4. Update plugin if needed
+3. Ensure IDE Kotlin plugin matches a project version
+4. Update the plugin if needed
 5. Restart IDE
 
 ---
@@ -723,19 +726,19 @@ After setup, verify on each platform:
 ### Functional Tests
 
 - [ ] App launches without crashes
-- [ ] Three tracks displayed
-- [ ] Track selection highlights chosen track
-- [ ] Clicking track shows "Loading" then "Ready"
+- [ ] Three tracks are displayed
+- [ ] Track selection highlights the chosen track
+- [ ] Clicking the track shows "Loading" then "Ready"
 - [ ] Play button starts playback
 - [ ] Audio plays through speakers/headphones
 - [ ] Progress slider moves during playback
 - [ ] Time displays update (MM:SS format)
 - [ ] Pause button pauses playback
-- [ ] Resume works after pause
-- [ ] Stop button resets position to 0:00
+- [ ] Resume works after a pause
+- [ ] The stop button resets position to 0:00
 - [ ] Dragging slider seeks to position
 - [ ] Switching tracks works correctly
-- [ ] State indicator shows correct status
+- [ ] State indicator shows the correct status
 - [ ] Error handling works (disconnect internet, see error)
 
 ### Performance Tests
@@ -750,12 +753,12 @@ After setup, verify on each platform:
 
 **Android:**
 - [ ] Works on emulator
-- [ ] Works on physical device
-- [ ] Rotation doesn't break app
+- [ ] Works on a physical device
+- [ ] Rotation doesn't break the app
 
 **iOS:**
 - [ ] Works on simulator (UI only)
-- [ ] Audio works on physical device
+- [ ] Audio works on a physical device
 - [ ] Background doesn't crash app
 
 **Web:**
@@ -773,16 +776,16 @@ Once setup is complete:
 2. **Make changes** - Try modifying UI colors or adding features
 3. **Test thoroughly** - Ensure everything works on all platforms
 4. **Add screenshots** - Capture app in action for README
-5. **Record demos** - Create video walkthroughs for each platform
-6. **Deploy** - Share web version or distribute to testers
+5. **Record demos** - Create video walkthrough for each platform
+6. **Deploy** - Share a web version or distribute to testers
 
 ---
 
 ## Additional Resources
 
 **Documentation:**
-- [README.md](README.md) - Project overview
-- [ARCHITECTURE.md](ARCHITECTURE.md) - Technical details
+- [Readme](readme.md) - Project overview
+- [Architecture](architecture.md) - Technical details
 
 **Kotlin Multiplatform:**
 - [Official Docs](https://kotlinlang.org/docs/multiplatform.html)

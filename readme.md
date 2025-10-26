@@ -33,20 +33,35 @@ https://youtu.be/yYLUgwyp4Yc
 ## 📸 Screenshots
 
 ### Main Interface
-![Main Player Interface](screenshots/MainInterface.png)
-*Dark-themed interface with track list and player controls*
+<p align="center">
+  <img src="screenshots/MainInterface.png" alt="Main Player Interface" width="300">
+</p>
+<p align="center"><em>Dark-themed interface with track list and player controls</em></p>
+
+---
 
 ### Track Selection
-![Track Selection](screenshots/TrackSelect.png)
-*Selecting a track highlights it with a green accent*
+<p align="center">
+  <img src="screenshots/TrackSelect.png" alt="Track Selection" width="300">
+</p>
+<p align="center"><em>Selecting a track highlights it with a green accent</em></p>
+
+---
 
 ### Playing State
-![Playing State](screenshots/Play.png)
-*Player in action with progress slider moving*
+<p align="center">
+  <img src="screenshots/Play.png" alt="Playing State" width="300">
+</p>
+<p align="center"><em>Player in action with progress slider moving</em></p>
+
+---
 
 ### Pause State
-![Pause State](screenshots/Pause.png)
-*Paused playback with position maintained*
+<p align="center">
+  <img src="screenshots/Pause.png" alt="Pause State" width="300">
+</p>
+<p align="center"><em>Paused playback with position maintained</em></p>
+
 
 ---
 
@@ -168,7 +183,7 @@ The application follows **Clean Architecture** with three distinct layers:
 3. Wait for Gradle sync to complete
 4. Run on your target platform
 
-**For detailed setup instructions, see [SETUP_GUIDE.md](SETUP_GUIDE.md)**
+**For detailed setup instructions, see [Setup Guide](setup_guide.md)**
 
 ---
 
@@ -322,8 +337,8 @@ MusicPlayer/
 
 ## 📚 Documentation
 
-- **[SETUP_GUIDE.md](SETUP_GUIDE.md)** - Complete step-by-step setup instructions
-- **[ARCHITECTURE.md](ARCHITECTURE.md)** - Detailed architecture documentation
+- **[Setup Guide](setup_guide.md)** - Complete step-by-step setup instructions
+- **[Architecture](architecture.md)** - Detailed architecture documentation
 
 ---
 
